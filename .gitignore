@@ -1,0 +1,10 @@
+/db/db.php
+/db/pusher_config.php
+/.agent/
+/.gemini/
+/brain/
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/
+*.log

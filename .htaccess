@@ -1,0 +1,14 @@
+Options -MultiViews
+RewriteEngine On
+
+# 1. Redirect .php to extensionless (GET only)
+# This prevents users from seeing .php and avoids POST-to-GET redirect issues
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteCond %{THE_REQUEST} \.php[/\s?] [NC]
+RewriteRule ^(.*)\.php$ $1 [R=301,L]
+
+# 2. Map extensionless to .php internally if the file exists
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L,QSA]
